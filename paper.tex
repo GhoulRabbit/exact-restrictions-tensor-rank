@@ -1,0 +1,602 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[hmargin=27mm,top=23mm,bottom=25mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,needspace,fontspec,unicode-math,microtype}
+\usepackage[hidelinks]{hyperref}
+\setmainfont{Times New Roman}\setmathfont{texgyretermes-math.otf}
+\setlength{\emergencystretch}{2em}
+\setlength{\parskip}{6bp}
+\setlength{\parindent}{1.15em}
+\raggedbottom
+\widowpenalty=6500
+\clubpenalty=6500
+\AtBeginDocument{\fontsize{12bp}{19bp}\selectfont}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\F}{\mathbb F}
+\newcommand{\C}{\mathbb C}
+\newcommand{\R}{\mathbb R}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\cN}{\mathcal N}
+\newcommand{\bR}{\underline{\mathrm R}}
+\newcommand{\rk}{\mathrm R}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\arxiv}[1]{\href{https://arxiv.org/abs/#1}{arXiv:\,#1}}
+\DeclareMathOperator{\rank}{rank}
+\DeclareMathOperator{\End}{End}
+\DeclareMathOperator{\im}{im}
+\DeclareMathOperator{\Span}{span}
+\hypersetup{pdftitle={Exact local restrictions and unbounded tensor rank},pdfauthor={Zirun Nie},pdflang={en}}
+\begin{document}
+\begin{center}
+{\fontsize{19bp}{23bp}\selectfont\bfseries Exact local restrictions and unbounded tensor rank\par}
+\vspace{6pt}{\large Zirun Nie\par}
+{\small Qiuzhen College, Tsinghua University\par}
+\vspace{3pt}Version 1.0, 26 December 2026
+\end{center}
+
+\noindent\textbf{Abstract.}
+For complex tensors of bounded Schmidt rank across every cut, we prove
+that ordinary tensor rank is comparable to the largest number of
+parties on which a single copy yields a W state by exact local linear
+maps. The constants depend only on the cut-rank bound. Over the reals
+a second family, \(\operatorname{Re}\big((e_0+\mathrm i e_1)^{\otimes m}\big)\),
+characterizes unbounded Euclidean border rank and completes the
+criterion for ordinary rank. Its extraction may require a joint
+contraction on a bounded number of discarded parties. Starting from
+Cala's commutative-algebra representation, we isolate a character on
+most sites. We then use maximal nonzero products in the radical to
+remove every term of degree at least two while retaining linearly
+many first-order terms.
+
+\section{Exact restrictions and rank}
+
+Florido-Llinàs, Alhambra, Trivedi, Schuch, Pérez-García and
+Cirac~\cite[Sections VIII--IX]{F} asked whether a uniform bound on
+the bond dimension of exact matrix product states in every ordering
+forces bounded border product rank. In the open-boundary convention
+the hypothesis says that every bipartition has bounded Schmidt rank.
+Every cut occurs as a prefix in some ordering, and successive matrix
+factorizations give the converse. Cala~\cite[Theorem 1]{Cala} proved
+the complex border-rank bound and obtained ordinary rank \(O_r(n)\)
+for \(n\) sites and maximum cut rank \(r\).
+
+The W state shows that linear growth is possible already for \(r=2\).
+It leaves a converse problem. If ordinary rank grows, must an exact
+local restriction exhibit the same obstruction on a comparable number
+of parties? We prove that it must. Even a sequence whose ranks grow
+arbitrarily slowly relative to its number of parties is covered.
+
+Let \(T\ne0\) belong to \(\bigotimes_{i=1}^n V_i\), where \(n\ge1\)
+and the \(V_i\) are finite-dimensional over
+\(\F=\R\) or \(\C\). Write \(\rho(T)\) for the largest matrix rank
+of a flattening, including the trivial cuts. Write \(\rk_{\F}(T)\) for
+the minimum length of a sum of product tensors and \(\bR_{\F}(T)\)
+for the least such length allowing Euclidean limits over \(\F\).
+For the standard basis \(e_0,e_1\) of \(\F^2\) set
+\[
+ W_m=\sum_{j=1}^m e_0^{\otimes(j-1)}\otimes e_1
+                    \otimes e_0^{\otimes(m-j)},\qquad
+ C_m=\operatorname{Re}\big((e_0+\mathrm i e_1)^{\otimes m}\big).
+\]
+A \emph{local restriction} to \(m\) sites applies a linear map
+\(V_i\to\F^2\) at each retained site and a covector at each discarded
+site. Let \(w_{\F}(T)\) be the largest \(m\) giving \(W_m\) in this
+way. For real \(T\), let \(c(T)\) be the largest \(m\) giving \(C_m\)
+by the same operations with one allowance. On a subset of the
+discarded sites a single joint covector may replace their separate
+covectors. Write \(c_b(T)\) when this subset has size at most \(b\).
+All these maxima are at least one. Every permitted map takes products
+to products or zero and is continuous.
+
+\begin{theorem}\label{thm:main}
+Uniformly for \(\rho(T)\le r\),
+\[
+\begin{aligned}
+ \rk_{\C}(T)&\asymp_r w_{\C}(T),\\
+ \bR_{\R}(T)&\asymp_r c(T),\\
+ \rk_{\R}(T)&\asymp_r w_{\R}(T)+c(T).
+\end{aligned}
+\]
+The two real comparisons also hold with \(c_{r-1}(T)\) in place
+of \(c(T)\). Here the comparison factors depend only on \(r\).
+\end{theorem}
+
+Thus for any family of complex tensors of arbitrary formats,
+unbounded rank occurs precisely when it has arbitrarily large
+matrix flattening ranks or admits arbitrarily long exact W
+restrictions. For real rank one adds the \(C_m\) family, and
+for real border rank one keeps just the matrix and \(C_m\)
+families. Each obstruction is necessary. Identity matrices have
+only two sites, \(W_m\) has border rank at most two over either
+field, and \(C_m\) has complex rank at most two, hence admits
+no real \(W_j\) with \(j>2\).
+
+There is a different sense in which W states are universal.
+Christandl, Gesmundo and Zuiddam~\cite[Theorem 1.9]{CGZ} proved that a
+tensor with no rank-one nontrivial flattening degenerates to
+the W tensor of the same order over \(\C\). A sum of two
+independent product strings, \(e_0^{\otimes n}+e_1^{\otimes n}\),
+illustrates the difference. It has this degeneration, but every
+exact restriction has rank at most two. Our result allows
+discarded sites and controls the largest \emph{exact} W
+restriction by ordinary rank in both directions.
+
+\begin{proposition}\label{prop:models}
+For \(m\ge1\),
+\[
+ \rk_{\F}(W_m)=m,\qquad
+ \rk_{\R}(C_m)=\bR_{\R}(C_m)=m .
+\]
+\end{proposition}
+
+\begin{proof}
+The displayed sum for \(W_m\) gives its upper bound. For \(m\ge2\)
+a product decomposition has some first factor with nonzero
+\(e_1\) coordinate. Kill that factor by a covector taking value
+one at \(e_0\). The result is \(W_{m-1}+a e_0^{\otimes(m-1)}\),
+equivalent to \(W_{m-1}\) by a shear at one site. Induction gives
+the lower bound. The difference quotient of
+\((e_0+t e_1)^{\otimes m}\) at zero gives the border bound.
+
+For \(C_m\) put \(z=e_0+\mathrm i e_1\).
+Expanding in \(z,\bar z\) and summing a geometric progression gives
+\[
+ \sum_{j=0}^{m-1}(-1)^j
+ \big(\cos(\pi j/m)e_0+\sin(\pi j/m)e_1\big)^{\otimes m}
+ =m2^{1-m}C_m .
+\]
+Suppose \(m\ge2\) and real sums of \(m-1\) products converge to
+\(C_m\). For each sum kill one term at the first site by a real
+unit covector, then pass to a subsequence with covectors converging
+to \(f\). The resulting limit
+\(\operatorname{Re}(f(z)z^{\otimes(m-1)})\) has border rank at
+most \(m-2\). Since \(f(z)\ne0\), a real invertible map on one
+site takes \(C_{m-1}\) to this tensor. This contradicts induction
+from \(C_1=e_0\).
+\end{proof}
+
+\section{Products in a commutative algebra}
+
+The distinction between separate and joint covectors matters in
+the proof. We record precisely which functionals are available
+in the algebra representation from Cala~\cite[Section 2]{Cala}.
+The underlying reconstruction by minors has an antecedent in
+Draisma and Kuttler~\cite[Lemma 5.7]{DK}. We include the reduction
+to keep track of the real field and of the physical sites.
+
+\begin{lemma}[Cala's reduction with a variable functional]
+\label{lem:algebra}
+Let \(\rho(T)=r\). After restricting every site to its support,
+one can expand at most \(3(r-1)\) sites in product coordinates,
+leaving at most \(r^{3(r-1)}\) nonzero slices. Each such slice,
+evaluated on covectors \(x_i\) at the remaining sites \(S\), has
+the form
+\begin{equation}\label{eq:slice}
+ f\left(\prod_{i\in S}X_i(x_i)\right).
+\end{equation}
+Here \(D\) is a commutative unital \(\F\)-algebra of dimension at
+most \(r\), the maps \(X_i:V_i^*\to D\) are linear with
+\(X_i(b_i)=1\) at fixed covectors \(b_i\), and \(f\in D^*\).
+There is a set \(A\) of at most \(r-1\) expanded sites such that
+varying their joint covector realizes every functional on \(D\).
+For any finite list of nonzero elements of \(D\), a \emph{product}
+covector on \(A\) realizes a functional nonzero on the entire list.
+\end{lemma}
+
+\begin{proof}
+The support at site \(i\) is the image of the flattening into
+\(V_i\), of dimension at most \(r\). All its linear maps extend
+to \(V_i\), and projection onto it preserves the tensor.
+
+We recall why an \(r\)-dimensional subspace of a tensor product
+can be preserved injectively by a product contraction leaving
+at most \(r-1\) sites. For retained sites \(J\), fix covectors
+outside \(J\) and take the span of the resulting product evaluations
+on the subspace. Write \(d_J\) for its maximum dimension. If adding
+any single site leaves \(d_J\) unchanged, changing just one outside
+covector between two maximizing tuples preserves the span. Indeed
+both spans lie in the span with that site free. Fix a maximizing
+tuple. For generic new covectors, successive replacements keep
+every intermediate tuple maximizing, since a nonzero maximal
+minor at the fixed tuple remains nonzero generically at each
+step. Both fields are infinite. Thus the span is constant
+generically, and all product evaluations lie in it by polynomial
+identity. It has dimension \(r\). Starting at \(d_\varnothing=1\)
+we can therefore reach \(r\) in at most \(r-1\) increases.
+
+Apply this observation on both sides of a cut of rank \(r\) to
+its two support spaces. We obtain disjoint retained sets \(A,B\),
+each of size at most \(r-1\), and base covectors \(b_i\) elsewhere
+leaving a matrix of rank \(r\) on \(A,B\). The supports of this
+matrix equal the two support spaces of the original tensor on
+\(A,B\) separately. Indeed the respective flattenings have rank
+at most \(r\) and contain these spaces in their images. In bases
+of these two spaces the matrix slice \(M(x)\) is \(r\) by \(r\),
+and we can take \(M(b)=I\).
+
+Split the remaining sites into \(P,Q\). The block matrix
+\[
+ \begin{pmatrix}
+ I&M(b_P,x_Q)\\ M(x_P,b_Q)&M(x_P,x_Q)
+ \end{pmatrix}
+\]
+is obtained from the flattening across \(A\cup P\) versus
+\(B\cup Q\) by linear maps. Its rank is at most \(r\).
+The Schur complement gives
+\(M(x)=M(x_P,b_Q)M(b_P,x_Q)\).
+Thus \(M(x)\) is a product of the single-site matrix slices
+in any order. Matrices from distinct sites commute.
+
+For every site with two noncommuting matrices choose such a pair
+\(U_i,V_i'\). Choose a common row \(a\) and column \(v\) with
+\(a[U_i,V_i']v\ne0\) for all pairs by avoiding finitely many
+polynomial zero sets. The alternating form \((U,V)\mapsto
+a[U,V]v\) factors through \(U\mapsto(aU,Uv)\), whose image
+satisfies the linear constraint \((aU)v=a(Uv)\). Its rank is
+even and at most \(2r-2\). Each pair spans a nondegenerate plane
+orthogonal to every other pair. Hence the set \(E\) of these
+exceptional sites has size at most \(r-1\).
+
+Expand \(A,B,E\) in coordinates of their individual sites.
+Fix the choices on \(B,E\), absorbing the matrices at \(E\) into
+the column from \(B\) to obtain \(v_0\). Skip zero columns.
+The unital matrix algebra \(H\) generated by the remaining sites
+is commutative. The quotient
+\[
+ D=H/\{h\in H:hv_0=0\}
+\]
+embeds linearly into \(\F^r\) by \(h\mapsto hv_0\). The images
+of the single-site slices give the maps \(X_i\) in
+\eqref{eq:slice}. Every row is available from a joint covector
+on \(A\), and therefore every functional on \(D\) is available.
+For each nonzero element of \(D\) the resulting evaluation on
+product covectors is a nonzero polynomial, since product covectors
+span. A finite product of these polynomials is nonzero. This gives
+the last assertion.
+\end{proof}
+
+We use the decomposition \(D=\prod_\alpha D_\alpha\) into local
+algebras. Each \(D_\alpha\) has a residue field \(K_\alpha\),
+equal to \(\F\) or, over \(\R\), possibly \(\C\), and a nilpotent
+maximal ideal \(\mathfrak m_\alpha\). We can write
+\[
+ D_\alpha=K_\alpha\cdot 1\oplus\mathfrak m_\alpha,\qquad
+ \mathfrak m_\alpha^r=0 .
+\]
+For completeness, over \(\C\) split the regular representation
+into simultaneous generalized eigenspaces of multiplication by
+a basis of \(D\). These are ideals, products of distinct ideals
+are zero, and the projections of the unit give their units.
+On each ideal simultaneous triangularization gives a single
+diagonal character, with strictly upper triangular kernel.
+Over \(\R\) apply this to the complexification. A conjugation-fixed
+block gives a real residue, and a conjugate pair gives the real
+algebra underlying either complex block via projection. This also
+supplies the indicated coefficient fields.
+
+Write the component of \(X_i\) in \(D_\alpha\) as
+\[
+ X_{i,\alpha}(x)=\lambda_{i,\alpha}(x)1+N_{i,\alpha}(x).
+\]
+Here \(\lambda_{i,\alpha}\) is \(K_\alpha\)-valued and
+\(N_{i,\alpha}\) takes values in \(\mathfrak m_\alpha\).
+Both are \(\F\)-linear, with values \(1,0\) at \(b_i\).
+We call a site active for this component if \(N_{i,\alpha}\ne0\)
+or if \(\lambda_{i,\alpha}\) takes values outside \(\F\).
+
+\section{Exact extraction from the radical}
+
+Consider first the coefficient of \(u^2\) in
+\(\prod_{i=1}^m(a_i+b_i u)\) over \(\F[u]/(u^3)\), with \(m\ge3\).
+The two-excitation terms survive, but no single excitation is
+visible. Set \((a_1,b_1)=(0,1)\). The first site now contributes
+\(u\), so two more excitations multiply to zero and the remaining
+tensor is \(W_{m-1}\).
+
+In a general local algebra different sites can contribute
+independent nilpotent directions. Fixing one site could kill most
+of them. A joint functional could select a given degree, but a
+product covector need not realize it. We instead choose a bounded
+collection of products, each forcing the higher terms to vanish
+\emph{in the algebra}. A basis argument compares the total number
+of active sites with the largest resulting W restriction.
+
+\begin{lemma}\label{lem:peel}
+In the setting of Lemma~\ref{lem:algebra}, fix by separate
+contractions some sites in \(S\), giving a product \(d\in D\).
+Let \(U\) be the remaining sites. Suppose that
+\[
+ X_i(x)=\lambda_i(x)1+Y_i(x)\quad(i\in U),
+ \qquad \lambda_i(b_i)=1,\quad Y_i(b_i)=0
+\]
+with linear maps \(\lambda_i:V_i^*\to\F\) and \(Y_i:V_i^*\to D\).
+Assume all products of
+\(r\) distinct \(Y_i\)'s multiplied by \(d\) vanish for arbitrary
+inputs. Then the number of sites with \(dY_i\ne0\) is at most
+\[
+ r\sum_{k=1}^{r-1}\big(w_{\F}(T)+k-1\big).
+\]
+\end{lemma}
+
+\begin{proof}
+Process \(k=r-1,r-2,\ldots,1\) in turn. At the start of a step
+all products of more than \(k\) distinct \(Y_i\)'s on the
+remaining sites vanish after multiplication by \(d\).
+From the elements
+\[
+ p=d\prod_{i\in P}Y_i(y_i),\qquad |P|=k-1 ,
+\]
+choose a basis of their span, recording the sites \(P\) of
+each basis element. At most \(r\) elements are needed. For each
+chosen \(p\) let
+\[
+ J_p=\{j\notin P:pY_j\ne0\}
+\]
+among the remaining sites.
+
+Here every \(pY_j\) denotes the map \(x\mapsto pY_j(x)\).
+We claim that \(|J_p|\le w_{\F}(T)\). If \(J_p\ne\varnothing\),
+choose \(y_j\) with \(pY_j(y_j)\ne0\) for each \(j\in J_p\).
+Replace every \(y_i\) on \(P\cup J_p\) by
+\(y_i-\lambda_i(y_i)b_i\). This leaves the \(Y_i\) values unchanged
+and makes the scalar parts zero. Contract \(P\) with these adjusted
+covectors and set every other free site outside \(J_p\) to its
+base covector. On \(J_p\) use \(b_j,y_j\) as the two rows of
+the local map. The constant output has algebra value \(p\), each
+single excitation has nonzero value \(pY_j(y_j)\), and every
+higher excitation has value zero by the induction hypothesis.
+
+By Lemma~\ref{lem:algebra}, a product covector on \(A\) makes
+all these single excitations nonzero simultaneously. Rescale
+the second row at every retained site to make its coefficient
+one. A shear \(e_1\mapsto e_1-a e_0\) at one site removes the
+remaining constant coefficient \(a\). This is an exact local
+restriction to \(W_{|J_p|}\).
+
+Delete the union of \(P\cup J_p\) over the chosen basis,
+fixing these sites at their base covectors in later steps.
+Every nonzero product of length \(k\) after multiplication by
+\(d\) meets this union. Indeed, single out one last factor at
+site \(j\) and expand the preceding product, including \(d\),
+in the basis. Some basis element has nonzero product with the
+last factor. Its recorded set either contains \(j\) or places
+\(j\) in \(J_p\). Thus the next step applies after deleting at
+most \(r(w_{\F}(T)+k-1)\) sites. At the end all sites with
+\(dY_i\ne0\) have been deleted.
+\end{proof}
+
+\begin{proposition}\label{prop:active}
+Put \(w=w_{\F}(T)\), and take \(c=0\) over \(\C\) and
+\(c=c_{r-1}(T)\) over \(\R\). In any component of a slice
+from Lemma~\ref{lem:algebra} the number of active sites is at most
+\begin{equation}\label{eq:L}
+ L_r(w,c)=rc+r(r-1)(w+r-1).
+\end{equation}
+At most \(c\) sites of a given component have a scalar part
+taking values outside \(\F\).
+\end{proposition}
+
+\begin{proof}
+Over \(\R\) consider a component with residue \(\C\). For each
+site where the scalar part takes a nonreal value, it takes the
+value \(\mathrm i\) at some real covector, since its image is a
+real linear space containing one. Choose this covector and the
+base covector as the two rows, in the order giving \(1,\mathrm i\).
+Set every other site to its base value. The real part of the
+residue map on this component is a functional on \(D\), hence
+is available by a joint contraction on \(A\). On these \(q\)
+sites the output is \(C_q\) if \(q>0\). This gives \(q\le c\).
+
+Set to their base values all such sites for all components, at
+most \(rc\) sites in total. On the sites left all scalar parts
+are \(\F\)-valued. Fix a target component \(\alpha\).
+For another component \(\beta\) count the sites where
+\(\lambda_{i,\beta}\) differs from \(\lambda_{i,\alpha}\).
+If there are at least \(r\) such sites call \(\beta\) distant.
+For each distant \(\beta\) choose
+\(s_\beta=\dim_{\F} D_\beta\) differing sites, disjointly across
+components. Greedy choice works since \(\sum_\beta s_\beta\le r\).
+At each choose a covector with scalar part zero at \(\beta\)
+and one at \(\alpha\). Distinct scalar forms normalized at the
+same base covector are linearly independent. The resulting
+product \(d\) is zero at every distant component, since
+\(\mathfrak m_\beta^{s_\beta}=0\), and is a unit at \(\alpha\).
+
+For every other component except the target, set all still free
+differing sites to their base values. The two operations together
+use at most \(r(r-1)\) sites, since there are at most \(r-1\)
+other components and each costs at most \(r\) sites. On the
+remaining sites set
+\[
+ Y_i(x)=X_i(x)-\lambda_{i,\alpha}(x)1 .
+\]
+These elements are in the radical at every component where \(d\)
+survives. Lemma~\ref{lem:peel} applies. Since \(d\) is a unit at
+\(\alpha\), it counts every remaining site with
+\(N_{i,\alpha}\ne0\). Adding the removed sites gives
+\[
+ rc+r(r-1)+ r\sum_{k=1}^{r-1}(w+k-1)
+ \ \le\ L_r(w,c),
+\]
+as claimed.
+\end{proof}
+
+\section{Real and complex product decompositions}
+
+The active-site bound controls exact rank. For real border rank
+it is important to count only the sites with nonreal scalar part.
+We give a simultaneous interpolation argument for both estimates.
+
+\begin{lemma}\label{lem:interpolation}
+Let \(M\) be the number of active sites for a single component
+of \eqref{eq:slice}, and \(q\) the number with scalar part
+taking values outside \(\F\). Put \(H_r=\binom{2r-2}{r-1}\).
+The corresponding summand obtained by applying the component
+of \(f\) has rank and border rank bounded as follows.
+\[
+\begin{array}{c|cc}
+ &\rk_{\F}&\bR_{\F}\\ \hline
+ \F=\C&H_r(M+1)&H_r\\
+ \F=\R&H_r((2r-1)M+1)&H_r(q+1)
+\end{array}
+\]
+\end{lemma}
+
+\begin{proof}
+Factor out every inactive site as a scalar linear form. Suppress
+the component subscript and put \(K=K_\alpha\). Choose an
+\(\F\)-basis \(u_1,\ldots,u_h\) of the radical, \(h\le r-1\).
+We use this ground-field basis even for a complex residue over
+\(\R\). In particular the coefficients \(b_{ij}\) in
+\[
+ N_i=\sum_{j=1}^h b_{ij}u_j
+\]
+are \(\F\)-valued linear forms. View these forms and the scalar
+parts as local vectors and form the polynomial
+\[
+ P(y)=\bigotimes_{i=1}^{M}
+          \left(\lambda_i+\sum_{j=1}^h y_j b_{ij}\right)
+       =\sum_\nu P_\nu y^\nu .
+\]
+The product in the algebra is obtained by substituting \(u_j\)
+for \(y_j\). Since products of \(r\) radical elements vanish,
+the desired tensor is
+\begin{equation}\label{eq:low}
+ \sum_{|\nu|<r}\pi(a_\nu P_\nu),\qquad a_\nu\in K ,
+\end{equation}
+where \(\pi\) is the identity for \(K=\F\) and the real part
+otherwise. Indeed the map \(z\mapsto f(z u^\nu)\) from \(K\)
+to \(\F\) has the form \(z\mapsto\pi(a_\nu z)\).
+
+Choose \(H=\binom{h+r-1}{r-1}\le H_r\) points \(p_l\in\F^h\)
+whose evaluations form a basis for the dual of polynomials of
+degree below \(r\). Such evaluations span by the polynomial
+identity principle. For \(0\le k<r\) choose the unique weights satisfying
+\[
+ \sum_{l=1}^H a_{lk}p_l^\nu
+   =\mathbf 1_{\{|\nu|=k\}}a_\nu
+ \qquad (|\nu|<r).
+\]
+Then \eqref{eq:low} is a sum over \(l\) of expressions
+\begin{equation}\label{eq:jet}
+ \pi\left(\sum_{k=0}^{r-1}a_{lk}[t^k]P(t p_l)\right).
+\end{equation}
+
+
+For border rank replace \([t^k]P(t p_l)\) in \eqref{eq:jet}
+by \(\varepsilon^{-k}P(\varepsilon p_l)\) and sum before
+taking the limit as \(\varepsilon\to0\) through nonzero real
+values. The weight identity cancels each term of degree below \(k\),
+and higher degrees tend to zero. For each \(l\)
+this costs one product over \(\C\). Over \(\R\) each term is a
+real part of a scalar times a product with at most \(q\) complex
+factors, because \(p_l\) and every \(b_{ij}\) are real. Writing
+these factors as \(v_i+\mathrm i w_i\), interpolate
+\(\bigotimes_i(v_i+xw_i)\) at \(q+1\) real points and evaluate
+at \(x=\mathrm i\). Taking the real part after scalar
+multiplication costs at most \(q+1\) real products.
+
+For exact rank over \(\C\), interpolate \(P(t p_l)\) at \(M+1\)
+points. This also works over \(\R\) for a real residue. A complex
+residue over \(\R\) requires care. Interpolating in \(t\) and
+then taking the real part of every product separately would cost
+a factor \(q+1\). Instead realize all the needed coefficients
+at one nonreal point of a real polynomial curve. Write
+\(P(t p_l)=\bigotimes_i(\lambda_i+t v_i)\). There is a real
+vector polynomial \(g_i(x)\) of degree below \(2r\) such that
+\[
+ g_i(\mathrm i+t)\equiv \lambda_i+t v_i\pmod {t^r},\qquad
+ g_i(-\mathrm i+t)\equiv \bar\lambda_i+t\bar v_i\pmod {t^r}.
+\]
+The two moduli in \(x\) are coprime, and uniqueness makes the
+interpolant real by conjugation. Hence \eqref{eq:jet} is a
+real linear functional on the polynomial coefficients of
+\(\bigotimes_i g_i(x)\), applied entrywise. This product has
+degree at most \((2r-1)M\). Real interpolation proves the bound.
+\end{proof}
+
+\Needspace{11\baselineskip}
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Take first \(r=\rho(T)\). Apply Lemma~\ref{lem:algebra} and split
+each slice into its at most \(r\) local components. The expanded
+coordinate factors are products. With
+\(B_r=r^{3(r-1)}rH_r\), Proposition~\ref{prop:active} and
+Lemma~\ref{lem:interpolation} give
+\[
+\begin{aligned}
+ \rk_{\C}(T)&\le B_r\big(1+L_r(w_{\C}(T),0)\big),\\
+ \bR_{\R}(T)&\le B_r\big(1+c_{r-1}(T)\big),\\
+ \rk_{\R}(T)&\le B_r\big(1+(2r-1)L_r(w_{\R}(T),c_{r-1}(T))\big).
+\end{aligned}
+\]
+The lower bounds follow from Proposition~\ref{prop:models}
+and monotonicity under the allowed maps. In particular
+\(\rk_{\R}(T)\ge\max\{w_{\R}(T),c(T)\}\). All upper bounds are
+nondecreasing when \(r\) is increased.
+\end{proof}
+
+\section{Necessity of a joint contraction over the reals}
+
+The real criterion changes if all discarded sites are required
+to act separately. Consider
+\[
+ T_n=\operatorname{Re}\big(z^{\otimes n}+u^{\otimes n}\big),
+ \qquad z=e_0+\mathrm i e_1,\quad u=e_0+2\mathrm i e_1
+ \qquad(n\ge 6).
+\]
+It has \(\rho(T_n)\le4\). The real two-site covector
+\[
+ \tfrac13\big(4e_0^*\otimes e_0^*+e_1^*\otimes e_1^*\big)
+\]
+takes values \(1,0\) on \(z^{\otimes 2},u^{\otimes 2}\),
+respectively. Hence \(c_2(T_n)\ge n-2\) and
+\(\bR_{\R}(T_n)\ge n-2\).
+
+In contrast, every nonzero real single-site covector is
+nonzero on all four vectors \(z,\bar z,u,\bar u\).
+After separate nonzero contractions leaving \(m\ge6\) sites
+we therefore have a sum of four complex powers with nonzero
+coefficients. The flattening across three versus \(m-3\) sites
+has rank four. Indeed on either side the four powers are linearly
+independent by the Vandermonde determinant on the four distinct
+slopes. Any further local maps producing \(C_m\) would be
+invertible since every one-site rank of \(C_m\) is two. But
+the same three-site cut of \(C_m\) has rank two. Thus
+\(c_0(T_n)\le5\) even though the real border ranks grow linearly.
+
+\section*{Acknowledgment}
+I asked Astra, an AI assistant from OpenAI, to select a substantial
+research problem from the literature, develop a solution and check
+the available prior work. Astra selected the all-cut tensor problem,
+identified Cala's earlier solution of the complex border-rank
+question, formulated the exact restriction problem, developed and
+checked the proofs, and wrote the manuscript.
+
+\begin{thebibliography}{9}
+\bibitem{Cala}
+E. Cala, \emph{All-cut Schmidt-rank stability and bounded product
+decompositions}, Information Composition,
+\href{https://github.com/information-composition/research/releases/tag/release-008}{Release 008},
+8 December 2026.
+
+\bibitem{CGZ}
+M. Christandl, F. Gesmundo and J. Zuiddam,
+\emph{A gap in the subrank of tensors},
+SIAM J. Appl. Algebra Geom. \textbf{7} (2023),
+\href{https://doi.org/10.1137/22M1543276}{742--767}, \arxiv{2212.01668}.
+
+\bibitem{DK}
+J. Draisma and J. Kuttler,
+\emph{Bounded-rank tensors are defined in bounded degree},
+Duke Math. J. \textbf{163} (2014), \href{https://doi.org/10.1215/00127094-2405170}{35--63}, \arxiv{1103.5336}.
+
+\bibitem{F}
+M. Florido-Llinàs, Á. M. Alhambra, R. Trivedi, N. Schuch,
+D. Pérez-García and J. I. Cirac, \emph{The product structure of
+matrix product states under permutations}, PRX Quantum \textbf{6} (2025),
+\href{https://doi.org/10.1103/8sbs-t24w}{040338}, \arxiv{2410.19541}.
+\end{thebibliography}
+\end{document}
+
